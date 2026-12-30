@@ -3,277 +3,305 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MotoGo — Arma tu pedido (preview)</title>
+<title>MotoGo — Pide de todo Tulum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--green:#0A211A;--green2:#08190f;--card:#0C271E;--olive:#9DB088;--cream:#F2ECDE;--cream2:#F4EFE4;--line:rgba(157,176,136,.18);--gold:#F5B301}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Space Grotesk',system-ui,sans-serif;background:#05120c;color:var(--cream2);display:flex;justify-content:center}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--green);color:var(--cream2)}
 .fb{font-family:'Bricolage Grotesque',sans-serif}
-.phone{width:100%;max-width:430px;min-height:100vh;background:var(--green);position:relative;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.5)}
-.view{display:none;padding-bottom:120px}
-.view.active{display:block}
-/* top bar */
-.top{position:sticky;top:0;z-index:30;background:var(--green2);display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque';font-weight:800;font-size:19px;color:var(--cream)}
-.palm{width:26px;height:26px;border:2.5px solid var(--olive);border-bottom:none;border-radius:16px 16px 0 0;position:relative}
-.palm:after{content:"";position:absolute;left:50%;top:7px;transform:translateX(-50%);width:4px;height:10px;background:var(--olive);border-radius:3px}
-.loc{margin-left:auto;font-size:12.5px;color:var(--olive);display:flex;align-items:center;gap:5px}
-.cartbtn{position:relative;background:var(--olive);color:var(--green);border:none;width:40px;height:40px;border-radius:12px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.badge{position:absolute;top:-6px;right:-6px;background:var(--gold);color:#3a2a00;font-size:11px;font-weight:700;min-width:19px;height:19px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 5px}
-.badge.hide{display:none}
-/* home */
-.hero{padding:22px 18px 6px}
-.hero h1{font-weight:800;font-size:33px;line-height:1.02;letter-spacing:-.03em;color:#fff}
-.search{margin:16px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--olive);font-size:15px}
-.cats{display:flex;gap:9px;overflow-x:auto;padding:14px 18px;scrollbar-width:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+a{color:inherit;text-decoration:none}
+.demo{background:rgba(245,179,1,.12);color:#f3d58a;text-align:center;font-size:12.5px;padding:7px;border-bottom:1px solid rgba(245,179,1,.25)}
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:rgba(8,25,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;color:var(--cream)}
+.palm{width:24px;height:24px;border:2.5px solid var(--olive);border-bottom:none;border-radius:15px 15px 0 0;position:relative}
+.palm:after{content:"";position:absolute;left:50%;top:6px;transform:translateX(-50%);width:4px;height:9px;background:var(--olive);border-radius:3px}
+.nlinks{margin-left:auto;display:flex;gap:24px;align-items:center;font-size:14.5px;color:var(--olive)}
+.nlinks a:hover{color:var(--cream)}
+.btn{background:var(--olive);color:var(--green);border:none;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:'Space Grotesk'}
+.btn.wa{background:#25D366;color:#063d1b}
+@media(max-width:720px){.nlinks a:not(.navcta){display:none}}
+/* hero */
+.hero{padding:62px 0 40px;text-align:center}
+.eyebrow{display:inline-block;background:rgba(157,176,136,.14);color:var(--olive);padding:7px 15px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:20px}
+.hero h1{font-weight:800;font-size:60px;line-height:.98;letter-spacing:-.03em;color:#fff;max-width:760px;margin:0 auto}
+.hero h1 span{color:var(--olive)}
+.hero p{font-size:19px;color:var(--olive);max-width:560px;margin:20px auto 28px;line-height:1.5}
+.herocta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn.lg{padding:15px 26px;font-size:16px;border-radius:14px}
+.stats{display:flex;gap:30px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.stat b{font-family:'Bricolage Grotesque';font-size:26px;color:#fff;display:block}
+.stat span{font-size:13px;color:var(--olive)}
+@media(max-width:720px){.hero h1{font-size:40px}.hero{padding:40px 0 28px}}
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:14px 0 10px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 10px;text-align:center;cursor:pointer;transition:.15s}
+.svc:hover{border-color:var(--olive);transform:translateY(-2px)}
+.svc .i{font-size:26px}
+.svc span{display:block;margin-top:8px;font-size:13px;font-weight:600}
+@media(max-width:720px){.svcs{grid-template-columns:repeat(3,1fr)}}
+/* sections */
+.sec{padding:46px 0 10px}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+.sechead h2{font-family:'Bricolage Grotesque';font-weight:800;font-size:34px;color:#fff;letter-spacing:-.02em}
+.sechead p{color:var(--olive);font-size:15px;margin-top:4px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.step .n{width:40px;height:40px;border-radius:11px;background:var(--olive);color:var(--green);font-family:'Bricolage Grotesque';font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step h3{font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;color:#fff;margin-bottom:6px}
+.step p{color:var(--olive);font-size:14.5px;line-height:1.5}
+@media(max-width:720px){.steps{grid-template-columns:1fr}.sechead h2{font-size:26px}}
+/* catalog */
+.cats{display:flex;gap:9px;overflow-x:auto;padding:4px 0 18px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.chip{flex:none;background:var(--card);border:1px solid var(--line);color:var(--cream2);padding:10px 16px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;display:flex;gap:7px;align-items:center}
+.chip{flex:none;background:var(--card);border:1px solid var(--line);color:var(--cream2);padding:9px 16px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
 .chip.on{background:var(--olive);color:var(--green);border-color:var(--olive)}
-.sec{padding:8px 18px 4px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);font-weight:700}
-.biz{margin:10px 18px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;transition:.15s}
-.biz:active{transform:scale(.99)}
-.bizimg{height:132px;display:flex;align-items:center;justify-content:center;font-size:60px}
-.bizbody{padding:14px 16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.biz{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;transition:.15s}
+.biz:hover{transform:translateY(-3px);border-color:rgba(157,176,136,.4)}
+.bizimg{height:140px;display:flex;align-items:center;justify-content:center;font-size:62px}
+.bizbody{padding:15px 17px}
 .bizbody h3{font-family:'Bricolage Grotesque';font-weight:700;font-size:20px;color:#fff}
-.bizbody p{font-size:13.5px;color:var(--olive);margin-top:3px}
-.bizmeta{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px}
+.bizbody .d{font-size:13.5px;color:var(--olive);margin-top:3px;min-height:38px}
+.bizmeta{display:flex;align-items:center;gap:9px;margin-top:8px;font-size:13px}
 .star{color:var(--gold);font-weight:700}
-.dot{color:rgba(255,255,255,.3)}
-.openpill{margin-left:auto;background:rgba(157,176,136,.15);color:var(--olive);padding:4px 10px;border-radius:100px;font-size:12px;font-weight:600}
-/* business detail */
-.bhead{height:170px;display:flex;align-items:flex-end;padding:16px;font-size:74px;position:relative}
-.back{position:absolute;top:14px;left:14px;background:rgba(5,18,12,.6);backdrop-filter:blur(6px);border:none;color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
-.binfo{padding:16px 18px 6px;border-bottom:1px solid var(--line)}
-.binfo h2{font-family:'Bricolage Grotesque';font-weight:800;font-size:27px;color:#fff;letter-spacing:-.02em}
-.binfo .meta{display:flex;gap:9px;align-items:center;margin-top:8px;font-size:13.5px;color:var(--olive)}
-.menucat{padding:18px 18px 4px;font-family:'Bricolage Grotesque';font-weight:700;font-size:17px;color:var(--cream)}
-.item{display:flex;gap:13px;padding:14px 18px;border-bottom:1px solid rgba(157,176,136,.1);align-items:center}
-.ithumb{width:62px;height:62px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font-size:30px;background:#0f3024}
-.iinfo{flex:1;min-width:0}
-.iinfo h4{font-size:15.5px;font-weight:600;color:#fff}
-.iinfo p{font-size:12.5px;color:var(--olive);margin-top:2px;line-height:1.35}
-.iprice{font-weight:700;color:var(--cream2);margin-top:5px;font-size:14.5px}
+.openpill{margin-left:auto;background:rgba(157,176,136,.15);color:var(--olive);padding:4px 11px;border-radius:100px;font-size:12px;font-weight:600}
+/* footer */
+footer{margin-top:50px;border-top:1px solid var(--line);padding:30px 0 60px;color:var(--olive);font-size:14px}
+.fcols{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+/* overlay/modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:none;justify-content:center;align-items:flex-end}
+.ov.on{display:flex}
+.modal{background:var(--green2);width:100%;max-width:520px;max-height:92vh;border-radius:22px 22px 0 0;overflow-y:auto;animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+@media(min-width:600px){.ov{align-items:center}.modal{border-radius:22px}}
+.bhead{height:150px;display:flex;align-items:flex-end;padding:16px;font-size:66px;position:relative}
+.x{position:absolute;top:14px;right:14px;background:rgba(5,18,12,.6);border:none;color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+.binfo{padding:15px 18px 4px;border-bottom:1px solid var(--line)}
+.binfo h2{font-family:'Bricolage Grotesque';font-weight:800;font-size:25px;color:#fff}
+.binfo .m{display:flex;gap:8px;align-items:center;margin-top:7px;font-size:13.5px;color:var(--olive)}
+.menucat{padding:16px 18px 2px;font-family:'Bricolage Grotesque';font-weight:700;font-size:16px;color:var(--cream)}
+.item{display:flex;gap:13px;padding:13px 18px;border-bottom:1px solid rgba(157,176,136,.1);align-items:center}
+.ithumb{width:58px;height:58px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;font-size:28px;background:#0f3024}
+.iinfo{flex:1;min-width:0}.iinfo h4{font-size:15px;font-weight:600;color:#fff}
+.iinfo p{font-size:12.5px;color:var(--olive);margin-top:2px}
+.iprice{font-weight:700;margin-top:4px;font-size:14px}
 .add{flex:none;background:var(--olive);color:var(--green);border:none;width:34px;height:34px;border-radius:10px;font-size:20px;font-weight:700;cursor:pointer}
-.qty{flex:none;display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 9px}
-.qty button{background:none;border:none;color:var(--olive);font-size:18px;font-weight:700;cursor:pointer;width:18px}
-.qty span{font-weight:700;min-width:14px;text-align:center}
+.qty{flex:none;display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 10px}
+.qty button{background:none;border:none;color:var(--olive);font-size:18px;font-weight:700;cursor:pointer}
+.qty span{font-weight:700;min-width:12px;text-align:center}
+.seebar{position:sticky;bottom:0;background:var(--green2);padding:14px 18px;border-top:1px solid var(--line)}
+.seebtn{width:100%;background:var(--olive);color:var(--green);border:none;border-radius:13px;padding:15px;font-weight:700;font-size:15px;cursor:pointer;font-family:'Bricolage Grotesque';display:flex;justify-content:space-between;padding-inline:20px}
 /* cart */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none}
-.overlay.on{display:block}
-.cart{position:absolute;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;background:var(--green2);border-radius:22px 22px 0 0;z-index:50;transform:translateY(100%);transition:.25s;max-height:88vh;overflow-y:auto;display:flex;flex-direction:column}
-.cart.on{transform:translateY(0)}
-.carth{padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--green2)}
+.carth{padding:18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--green2);z-index:2}
 .carth h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;color:#fff}
-.x{background:none;border:none;color:var(--olive);font-size:24px;cursor:pointer}
 .cline{display:flex;gap:11px;padding:11px 18px;align-items:center}
-.cline .e{font-size:24px}
-.cline .n{flex:1;font-size:14.5px}
+.cline .e{font-size:23px}.cline .n{flex:1;font-size:14.5px}
 .cline .n small{color:var(--olive);display:block;font-size:12px}
-.cempty{padding:50px 20px;text-align:center;color:var(--olive)}
-.freebar{margin:8px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13px;color:var(--cream2)}
+.cempty{padding:46px 20px;text-align:center;color:var(--olive)}
+.freebar{margin:8px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13px}
 .track{height:7px;background:rgba(157,176,136,.2);border-radius:5px;margin-top:8px;overflow:hidden}
-.track i{display:block;height:100%;background:var(--olive);border-radius:5px;transition:.3s}
+.track i{display:block;height:100%;background:var(--olive);transition:.3s}
 .totals{padding:12px 18px;border-top:1px solid var(--line);margin-top:6px}
-.trow{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:var(--cream2)}
+.trow{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
 .trow.big{font-size:19px;font-weight:700;color:#fff;font-family:'Bricolage Grotesque';padding-top:8px}
-.wabtn{margin:14px 18px 22px;background:#25D366;color:#063d1b;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;font-family:'Bricolage Grotesque'}
-.msgbox{margin:0 18px 18px;background:#0a2016;border:1px dashed var(--line);border-radius:12px;padding:13px;font-size:12.5px;color:var(--olive);white-space:pre-wrap;line-height:1.5;display:none}
+.wabtn{margin:14px 18px;background:#25D366;color:#063d1b;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;width:calc(100% - 36px);font-family:'Bricolage Grotesque'}
+.msgbox{margin:0 18px 20px;background:#0a2016;border:1px dashed var(--line);border-radius:12px;padding:13px;font-size:12.5px;color:var(--olive);white-space:pre-wrap;line-height:1.5;display:none}
+/* FAB */
+.fab{position:fixed;bottom:22px;right:22px;z-index:40;background:var(--gold);color:#3a2a00;border:none;border-radius:16px;padding:14px 20px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.4);display:none;align-items:center;gap:9px;font-family:'Bricolage Grotesque'}
+.fab.on{display:flex}
 /* admin */
-.adminwrap{padding:18px}
-.admintag{display:inline-block;background:var(--gold);color:#3a2a00;font-weight:700;font-size:12px;padding:4px 10px;border-radius:100px;letter-spacing:.05em}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
-.panel h3{font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#fff;margin-bottom:4px}
-.panel .sub{font-size:13px;color:var(--olive);margin-bottom:12px}
-.bizrow{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid rgba(157,176,136,.12)}
-.bizrow .e{font-size:24px}
-.bizrow .nm{flex:1;font-size:15px;font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 18px}
+.panel h3{font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#fff;margin-bottom:3px}
+.panel .sub{font-size:13px;color:var(--olive);margin-bottom:10px}
+.bizrow{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid rgba(157,176,136,.12)}
+.bizrow .e{font-size:23px}.bizrow .nm{flex:1;font-size:15px;font-weight:600}
 .bizrow .nm small{display:block;color:var(--olive);font-size:12px;font-weight:400}
 .sw{width:42px;height:24px;border-radius:14px;background:var(--olive);position:relative;flex:none}
 .sw.off{background:rgba(255,255,255,.15)}
 .sw:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
 .sw.on:after{left:21px}
-.fld{margin-top:11px}
-.fld label{font-size:12.5px;color:var(--olive);display:block;margin-bottom:5px}
-.fld input,.fld textarea{width:100%;background:var(--green2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:#fff;font-size:14px;font-family:inherit}
-.photo{height:90px;border:1.5px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--olive);font-size:13px;gap:8px;cursor:pointer}
-.row2{display:flex;gap:10px}
-.row2>*{flex:1}
-.savebtn{width:100%;margin-top:14px;background:var(--olive);color:var(--green);border:none;border-radius:12px;padding:14px;font-weight:700;font-size:15px;cursor:pointer;font-family:'Bricolage Grotesque'}
-.prev{background:var(--green2);border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:12px;display:flex;gap:11px;align-items:center}
-.prev .e{font-size:28px}
-/* bottom tab */
-.tabbar{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;background:var(--green2);border-top:1px solid var(--line);display:flex;z-index:35}
-.tab{flex:1;text-align:center;padding:12px 0 16px;font-size:11.5px;color:var(--olive);cursor:pointer;font-weight:600}
-.tab.on{color:var(--cream)}
-.tab .ic{font-size:20px;display:block;margin-bottom:3px}
-.note{background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.3);color:#f3d58a;font-size:12.5px;padding:8px 14px;text-align:center}
+.fld{margin-top:10px}.fld label{font-size:12.5px;color:var(--olive);display:block;margin-bottom:5px}
+.fld input{width:100%;background:var(--green2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:#fff;font-size:14px;font-family:inherit}
+.photo{height:84px;border:1.5px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--olive);font-size:13px;gap:8px}
+.row2{display:flex;gap:10px}.row2>*{flex:1}
+.savebtn{width:calc(100% - 36px);margin:12px 18px 18px;background:var(--olive);color:var(--green);border:none;border-radius:12px;padding:13px;font-weight:700;font-size:15px;cursor:pointer;font-family:'Bricolage Grotesque'}
 </style>
 </head>
 <body>
-<div class="phone">
-  <div class="note">🔎 Preview interactivo · toca negocios, agrega al carrito, revisa el panel admin</div>
-  <!-- TOP -->
-  <div class="top">
-    <div class="logo"><span class="palm"></span>MOTO GO</div>
-    <div class="loc">📍 La Veleta</div>
-    <button class="cartbtn" onclick="openCart()">🛍️<span class="badge hide" id="badge">0</span></button>
+<div class="demo">🔎 Demo interactivo para MotoGo · toca un negocio, arma un pedido y mira el panel de negocios</div>
+
+<nav><div class="wrap navin">
+  <div class="logo"><span class="palm"></span>MOTO GO</div>
+  <div class="nlinks">
+    <a href="#negocios">Negocios</a>
+    <a href="#como">Cómo funciona</a>
+    <a onclick="openAdmin()" style="cursor:pointer">Panel negocios</a>
+    <a class="navcta btn" href="#negocios">Pedir ahora</a>
   </div>
+</div></nav>
 
-  <!-- HOME -->
-  <div class="view active" id="v-home">
-    <div class="hero">
-      <h1>¿Qué te llevamos<br>hoy?</h1>
-      <div class="search">🔎 Busca comida, súper, farmacia…</div>
-    </div>
-    <div class="cats" id="cats"></div>
-    <div class="sec">Negocios en Tulum</div>
-    <div id="bizlist"></div>
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">🛵 Envíos rápidos en Tulum</span>
+  <h1>Pide de <span>todo Tulum</span>,<br>en un solo lugar.</h1>
+  <p>Comida, súper, farmacia y cualquier mandado. Elige el negocio, arma tu pedido y te lo llevamos.</p>
+  <div class="herocta">
+    <a class="btn lg" href="#negocios">Ver negocios</a>
+    <a class="btn lg wa" onclick="waGeneric()" style="cursor:pointer">💬 Pedir por WhatsApp</a>
   </div>
-
-  <!-- BUSINESS -->
-  <div class="view" id="v-biz"></div>
-
-  <!-- ADMIN -->
-  <div class="view" id="v-admin">
-    <div class="adminwrap">
-      <span class="admintag">PANEL ADMIN · así suben los datos</span>
-      <div class="panel">
-        <h3>Mis negocios</h3>
-        <div class="sub">Prende/apaga quién recibe pedidos.</div>
-        <div class="bizrow"><span class="e">🍔</span><div class="nm">La Veleta Burgers<small>Recibiendo pedidos</small></div><div class="sw on"></div></div>
-        <div class="bizrow"><span class="e">🛒</span><div class="nm">Súper La Esquina<small>Recibiendo pedidos</small></div><div class="sw on"></div></div>
-        <div class="bizrow"><span class="e">💊</span><div class="nm">Farmacia del Sol<small>Cerrado</small></div><div class="sw off"></div></div>
-        <div class="bizrow" style="color:var(--olive)"><span class="e">＋</span><div class="nm">Agregar negocio</div></div>
-      </div>
-
-      <div class="panel">
-        <h3>Agregar platillo</h3>
-        <div class="sub">La Veleta Burgers · Menú</div>
-        <div class="photo">📷 Subir foto del platillo</div>
-        <div class="fld"><label>Nombre</label><input value="Doble smash con queso"></div>
-        <div class="fld"><label>Descripción</label><input value="Dos carnes, cheddar fundido y pepinillos"></div>
-        <div class="row2">
-          <div class="fld"><label>Precio</label><input value="$175"></div>
-          <div class="fld"><label>Categoría</label><input value="Platillos"></div>
-        </div>
-        <div class="prev"><span class="e">🍔</span><div style="flex:1"><div style="font-weight:600">Doble smash con queso</div><div style="font-size:12px;color:var(--olive)">Dos carnes, cheddar fundido…</div></div><b>$175</b></div>
-        <button class="savebtn">Guardar platillo</button>
-      </div>
-
-      <div class="panel">
-        <h3>Ventas de hoy</h3>
-        <div class="sub">Vista de ejemplo</div>
-        <div style="display:flex;gap:18px;align-items:baseline"><div class="fb" style="font-size:34px;font-weight:800;color:#fff">$8,240</div><div style="color:var(--olive)">· 27 pedidos</div></div>
-      </div>
-    </div>
+  <div class="stats">
+    <div class="stat"><b>6+</b><span>Negocios aliados</span></div>
+    <div class="stat"><b>~25 min</b><span>Entrega promedio</span></div>
+    <div class="stat"><b>5.0 ★</b><span>En Google</span></div>
   </div>
+</div></header>
 
-  <!-- CART -->
-  <div class="overlay" id="overlay" onclick="closeCart(event)">
-    <div class="cart" id="cart" onclick="event.stopPropagation()">
-      <div class="carth"><h3>Tu pedido</h3><button class="x" onclick="closeCart()">✕</button></div>
-      <div id="citems"></div>
-      <div id="csummary"></div>
-    </div>
+<section class="wrap">
+  <div class="svcs">
+    <div class="svc" onclick="goCat('comida')"><div class="i">🍔</div><span>Comida</span></div>
+    <div class="svc" onclick="goCat('super')"><div class="i">🛒</div><span>Súper</span></div>
+    <div class="svc" onclick="goCat('farmacia')"><div class="i">💊</div><span>Farmacia</span></div>
+    <div class="svc" onclick="goCat('ferre')"><div class="i">🔧</div><span>Ferretería</span></div>
+    <div class="svc" onclick="goCat('mandado')"><div class="i">📦</div><span>Paquetería</span></div>
+    <div class="svc" onclick="goCat('mandado')"><div class="i">🛵</div><span>Lo que sea</span></div>
   </div>
+</section>
 
-  <!-- TABS -->
-  <div class="tabbar">
-    <div class="tab on" id="t-home" onclick="go('home')"><span class="ic">🏠</span>Inicio</div>
-    <div class="tab" onclick="openCart()"><span class="ic">🛍️</span>Pedido</div>
-    <div class="tab" id="t-admin" onclick="go('admin')"><span class="ic">⚙️</span>Admin</div>
+<section class="sec wrap" id="negocios">
+  <div class="sechead"><div><h2>Negocios en Tulum</h2><p>Elige de dónde quieres pedir</p></div></div>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="bizlist"></div>
+</section>
+
+<section class="sec wrap" id="como">
+  <div class="sechead"><div><h2>¿Cómo funciona?</h2><p>Tan fácil como pedir por WhatsApp, pero ordenado</p></div></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Elige negocio</h3><p>Entra al que quieras y mira su menú con fotos y precios.</p></div>
+    <div class="step"><div class="n">2</div><h3>Arma tu pedido</h3><p>Agrega lo que necesites. Ves tu total y el envío antes de pedir.</p></div>
+    <div class="step"><div class="n">3</div><h3>Recíbelo</h3><p>Confirmas por WhatsApp (ya va escrito) y te lo llevamos en moto.</p></div>
   </div>
-</div>
+</section>
+
+<footer><div class="wrap fcols">
+  <div class="logo"><span class="palm"></span>MOTO GO</div>
+  <div>motogotulum.app · WhatsApp 984 309 4535</div>
+  <div style="opacity:.6">Demo · negocios y precios de ejemplo</div>
+</div></footer>
+
+<button class="fab" id="fab" onclick="openCart()">🛍️ Ver pedido · <span id="fabn">0</span></button>
+
+<div class="ov" id="ov-biz" onclick="closeOv(event,'ov-biz')"><div class="modal" id="m-biz" onclick="event.stopPropagation()"></div></div>
+<div class="ov" id="ov-cart" onclick="closeOv(event,'ov-cart')"><div class="modal" onclick="event.stopPropagation()">
+  <div class="carth"><h3>Tu pedido</h3><button class="x" style="position:static" onclick="closeCart()">✕</button></div>
+  <div id="citems"></div><div id="csummary"></div>
+</div></div>
+<div class="ov" id="ov-admin" onclick="closeOv(event,'ov-admin')"><div class="modal" onclick="event.stopPropagation()">
+  <div class="carth"><h3>Panel de negocios</h3><button class="x" style="position:static" onclick="document.getElementById('ov-admin').classList.remove('on')">✕</button></div>
+  <div class="panel"><h3>Mis negocios</h3><div class="sub">Prende/apaga quién recibe pedidos.</div>
+    <div class="bizrow"><span class="e">🍔</span><div class="nm">La Veleta Burgers<small>Recibiendo pedidos</small></div><div class="sw on"></div></div>
+    <div class="bizrow"><span class="e">🛒</span><div class="nm">Súper La Esquina<small>Recibiendo pedidos</small></div><div class="sw on"></div></div>
+    <div class="bizrow"><span class="e">💊</span><div class="nm">Farmacia del Sol<small>Cerrado</small></div><div class="sw off"></div></div>
+    <div class="bizrow" style="color:var(--olive)"><span class="e">＋</span><div class="nm">Agregar negocio</div></div>
+  </div>
+  <div class="panel"><h3>Agregar platillo</h3><div class="sub">La Veleta Burgers · Menú</div>
+    <div class="photo">📷 Subir foto del platillo</div>
+    <div class="fld"><label>Nombre</label><input value="Doble smash con queso"></div>
+    <div class="fld"><label>Descripción</label><input value="Dos carnes, cheddar y pepinillos"></div>
+    <div class="row2"><div class="fld"><label>Precio</label><input value="$175"></div><div class="fld"><label>Categoría</label><input value="Platillos"></div></div>
+  </div>
+  <button class="savebtn">Guardar platillo</button>
+</div></div>
 
 <script>
-const CATS=[["all","Todo","✨"],["comida","Comida","🍔"],["super","Súper","🛒"],["farmacia","Farmacia","💊"],["mandado","Mandados","🛵"]];
+const CATS=[["all","Todo","✨"],["comida","Comida","🍔"],["super","Súper","🛒"],["farmacia","Farmacia","💊"],["ferre","Ferretería","🔧"],["mandado","Mandados","🛵"]];
 const BIZ=[
  {id:"burger",cat:"comida",emoji:"🍔",bg:"#C8511E",name:"La Veleta Burgers",desc:"Smash a la plancha, queso hasta el borde",rating:4.8,open:"Abre 13:00",
   menu:[["Platillos",[["🍔","Doble smash con queso","Dos carnes, cheddar y pepinillos",175],["🥓","Tocino y cheddar","Tocino crujiente y lechuga",195],["🍗","Alitas glaseadas","10 pzas con ranch",155]]],["Extras",[["🍟","Papas de la casa","Con cáscara y sal de mar",70],["🧅","Aros de cebolla","Gruesos y dorados",85]]],["Bebidas",[["🥤","Malteada de galleta","Chocolate y crema",95]]]]},
+ {id:"tacos",cat:"comida",emoji:"🌮",bg:"#B8342E",name:"La Rendija",desc:"Taquería de trompo y comal",rating:4.7,open:"Abre 12:00",
+  menu:[["Tacos",[["🌮","Taco de trompo","Con piña y cebolla",22],["🌮","Taco de suadero","Doradito",24],["🫓","Gringa","Trompo y queso",65]]],["Para compartir",[["🧀","Volcán de queso","Queso fundido y trompo",85]]],["Bebidas",[["🥤","Agua de horchata 1L","Hecha en casa",45]]]]},
  {id:"super",cat:"super",emoji:"🛒",bg:"#2E7D52",name:"Súper La Esquina",desc:"Despensa, frutas y lo del diario",rating:4.7,open:"Abierto",
   menu:[["Frutas y verduras",[["🍋","Limón (kg)","Fresco del día",28],["🥑","Aguacate (pza)","Maduro",22],["🍅","Jitomate (kg)","Saladet",26]]],["Básicos",[["🥚","Huevo (docena)","Blanco",48],["🥛","Leche 1L","Entera",29],["🍞","Pan de caja","Grande",42]]]]},
  {id:"farma",cat:"farmacia",emoji:"💊",bg:"#1F6FB2",name:"Farmacia del Sol",desc:"Medicamentos y cuidado personal",rating:4.9,open:"Abierto",
   menu:[["Más pedidos",[["💊","Paracetamol","Caja 10 tabs",45],["🩹","Curitas","Surtido",35],["🧴","Alcohol gel 250ml","Antibacterial",55]]]]},
- {id:"mand",cat:"mandado",emoji:"🛵",bg:"#6B5BA5",name:"Pide lo que sea",desc:"¿No está en la lista? Nosotros lo conseguimos",rating:5.0,open:"24/7",
+ {id:"ferre",cat:"ferre",emoji:"🔧",bg:"#C98A1B",name:"Ferretería El Tornillo",desc:"Lo que te falta para la casa",rating:4.6,open:"Abierto",
+  menu:[["Más pedidos",[["💡","Foco LED","Luz cálida",48],["🔌","Extensión 3m","Uso rudo",89],["🧻","Cinta aislante","Negra",25]]]]},
+ {id:"mand",cat:"mandado",emoji:"🛵",bg:"#6B5BA5",name:"Pide lo que sea",desc:"¿No está en la lista? Lo conseguimos",rating:5.0,open:"24/7",
   menu:[["Mandado libre",[["📦","Mandado personalizado","Dinos qué necesitas por WhatsApp",0]]]]},
 ];
 const FREE=250, ENVIO=35;
 let cart={}; let curCat="all";
-
+const $=id=>document.getElementById(id);
 function money(n){return "$"+n.toLocaleString("es-MX")}
-function renderCats(){document.getElementById("cats").innerHTML=CATS.map(c=>`<div class="chip ${c[0]==curCat?'on':''}" onclick="setCat('${c[0]}')">${c[2]} ${c[1]}</div>`).join("")}
+function renderCats(){$("cats").innerHTML=CATS.map(c=>`<div class="chip ${c[0]==curCat?'on':''}" onclick="setCat('${c[0]}')">${c[2]} ${c[1]}</div>`).join("")}
 function setCat(c){curCat=c;renderCats();renderBiz()}
+function goCat(c){setCat(c);$("negocios").scrollIntoView()}
 function renderBiz(){
  const list=BIZ.filter(b=>curCat=="all"||b.cat==curCat);
- document.getElementById("bizlist").innerHTML=list.map(b=>`
-  <div class="biz" onclick="openBiz('${b.id}')">
-    <div class="bizimg" style="background:linear-gradient(135deg,${b.bg},${b.bg}cc)">${b.emoji}</div>
-    <div class="bizbody"><h3>${b.name}</h3><p>${b.desc}</p>
-      <div class="bizmeta"><span class="star">★ ${b.rating}</span><span class="dot">·</span><span style="color:var(--olive)">Google</span><span class="openpill">${b.open}</span></div>
-    </div>
-  </div>`).join("")
+ $("bizlist").innerHTML=list.map(b=>`<div class="biz" onclick="openBiz('${b.id}')">
+   <div class="bizimg" style="background:linear-gradient(135deg,${b.bg},${b.bg}bb)">${b.emoji}</div>
+   <div class="bizbody"><h3>${b.name}</h3><div class="d">${b.desc}</div>
+     <div class="bizmeta"><span class="star">★ ${b.rating}</span><span style="color:var(--olive)">Google</span><span class="openpill">${b.open}</span></div>
+   </div></div>`).join("")
 }
 function openBiz(id){
  const b=BIZ.find(x=>x.id==id);
- let h=`<div class="bhead" style="background:linear-gradient(135deg,${b.bg},${b.bg}99)"><button class="back" onclick="go('home')">←</button>${b.emoji}</div>
-  <div class="binfo"><h2>${b.name}</h2><div class="meta"><span class="star">★ ${b.rating}</span><span>·</span><span>${b.desc}</span></div></div>`;
- b.menu.forEach(([cat,items])=>{
-   h+=`<div class="menucat">${cat}</div>`;
-   items.forEach(it=>{const key=b.id+"|"+it[1];h+=itemRow(b,it,key)});
- });
- document.getElementById("v-biz").innerHTML=h;
- showView("biz");
+ let h=`<div class="bhead" style="background:linear-gradient(135deg,${b.bg},${b.bg}99)"><button class="x" onclick="document.getElementById('ov-biz').classList.remove('on')">✕</button>${b.emoji}</div>
+  <div class="binfo"><h2>${b.name}</h2><div class="m"><span class="star">★ ${b.rating}</span><span>·</span><span>${b.desc}</span></div></div>`;
+ b.menu.forEach(([cat,items])=>{h+=`<div class="menucat">${cat}</div>`;items.forEach(it=>h+=itemRow(b,it))});
+ h+=`<div class="seebar"><button class="seebtn" onclick="document.getElementById('ov-biz').classList.remove('on');openCart()"><span>Ver pedido</span><span id="seetot">${money(subtotal())}</span></button></div>`;
+ $("m-biz").innerHTML=h;$("ov-biz").classList.add("on");
 }
-function itemRow(b,it,key){
- const q=cart[key]?cart[key].q:0;
- const ctrl=q>0?`<div class="qty"><button onclick="chg('${key}',-1)">−</button><span id="q-${cssid(key)}">${q}</span><button onclick="chg('${key}',1)">+</button></div>`:`<button class="add" onclick="chg('${key}',1)">+</button>`;
+function itemRow(b,it){
+ const key=b.id+"|"+it[1];const q=cart[key]?cart[key].q:0;
+ const ctrl=q>0?qc(key,q):`<button class="add" onclick="chg('${key}',1)">+</button>`;
  return `<div class="item"><div class="ithumb">${it[0]}</div><div class="iinfo"><h4>${it[1]}</h4><p>${it[2]}</p><div class="iprice">${it[3]?money(it[3]):'Cotizar'}</div></div><div id="c-${cssid(key)}">${ctrl}</div></div>`;
 }
+function qc(key,q){return `<div class="qty"><button onclick="chg('${key}',-1)">−</button><span>${q}</span><button onclick="chg('${key}',1)">+</button></div>`}
 function cssid(k){return k.replace(/[^a-z0-9]/gi,'_')}
 function chg(key,d){
  const [bid,name]=key.split("|");const b=BIZ.find(x=>x.id==bid);
  const it=b.menu.flatMap(m=>m[1]).find(i=>i[1]==name);
  if(!cart[key])cart[key]={emoji:it[0],name:name,price:it[3],biz:b.name,q:0};
- cart[key].q+=d; if(cart[key].q<=0)delete cart[key];
- // update row control
- const holder=document.getElementById("c-"+cssid(key));
- if(holder)holder.innerHTML=(cart[key]?`<div class="qty"><button onclick="chg('${key}',-1)">−</button><span>${cart[key].q}</span><button onclick="chg('${key}',1)">+</button></div>`:`<button class="add" onclick="chg('${key}',1)">+</button>`);
- updateBadge();
+ cart[key].q+=d;if(cart[key].q<=0)delete cart[key];
+ const holder=$("c-"+cssid(key));if(holder)holder.innerHTML=(cart[key]?qc(key,cart[key].q):`<button class="add" onclick="chg('${key}',1)">+</button>`);
+ const st=$("seetot");if(st)st.textContent=money(subtotal());
+ updateFab();
 }
-function count(){return Object.values(cart).reduce((a,c)=>a+c.q,0)}
 function subtotal(){return Object.values(cart).reduce((a,c)=>a+c.price*c.q,0)}
-function updateBadge(){const n=count();const b=document.getElementById("badge");b.textContent=n;b.classList.toggle("hide",n==0)}
-function openCart(){renderCart();document.getElementById("overlay").classList.add("on");setTimeout(()=>document.getElementById("cart").classList.add("on"),10)}
-function closeCart(e){if(e&&e.target.id!="overlay"&&e.type=="click"&&e.target.closest(".cart"))return;document.getElementById("cart").classList.remove("on");setTimeout(()=>document.getElementById("overlay").classList.remove("on"),200)}
+function count(){return Object.values(cart).reduce((a,c)=>a+c.q,0)}
+function updateFab(){const n=count();$("fabn").textContent=n;$("fab").classList.toggle("on",n>0)}
+function openCart(){renderCart();$("ov-cart").classList.add("on")}
+function closeCart(){$("ov-cart").classList.remove("on")}
+function closeOv(e,id){if(e.target.id==id)$(id).classList.remove("on")}
 function renderCart(){
  const items=Object.entries(cart);
- const ci=document.getElementById("citems");const cs=document.getElementById("csummary");
- if(!items.length){ci.innerHTML=`<div class="cempty">Tu pedido está vacío.<br>Agrega algo rico 🍔</div>`;cs.innerHTML="";return}
- ci.innerHTML=items.map(([k,c])=>`<div class="cline"><span class="e">${c.emoji}</span><div class="n">${c.name}<small>${c.biz}${c.price?' · '+money(c.price):''}</small></div><div class="qty"><button onclick="chg('${k}',-1);renderCart()">−</button><span>${c.q}</span><button onclick="chg('${k}',1);renderCart()">+</button></div></div>`).join("");
+ if(!items.length){$("citems").innerHTML=`<div class="cempty">Tu pedido está vacío.<br>Agrega algo rico 🍔</div>`;$("csummary").innerHTML="";return}
+ $("citems").innerHTML=items.map(([k,c])=>`<div class="cline"><span class="e">${c.emoji}</span><div class="n">${c.name}<small>${c.biz}${c.price?' · '+money(c.price):''}</small></div><div class="qty"><button onclick="chg('${k}',-1);renderCart()">−</button><span>${c.q}</span><button onclick="chg('${k}',1);renderCart()">+</button></div></div>`).join("");
  const sub=subtotal();const falta=Math.max(0,FREE-sub);const envio=falta>0?ENVIO:0;
- const bar=falta>0?`<div class="freebar">Te faltan <b>${money(falta)}</b> para <b>envío gratis</b><div class="track"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>`:`<div class="freebar" style="color:var(--olive)">🎉 ¡Tienes envío gratis!</div>`;
- cs.innerHTML=bar+`<div class="totals">
-   <div class="trow"><span>Productos</span><span>${money(sub)}</span></div>
-   <div class="trow"><span>Envío</span><span>${envio?money(envio):'Gratis'}</span></div>
-   <div class="trow big"><span>Total</span><span>${money(sub+envio)}</span></div></div>
-   <button class="wabtn" onclick="toWA()">💬 Enviar pedido por WhatsApp</button>
-   <div class="msgbox" id="msgbox"></div>`;
+ const bar=falta>0?`<div class="freebar">Te faltan <b style="color:#fff">${money(falta)}</b> para <b style="color:#fff">envío gratis</b><div class="track"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>`:`<div class="freebar" style="color:var(--olive)">🎉 ¡Tienes envío gratis!</div>`;
+ $("csummary").innerHTML=bar+`<div class="totals"><div class="trow"><span>Productos</span><span>${money(sub)}</span></div><div class="trow"><span>Envío</span><span>${envio?money(envio):'Gratis'}</span></div><div class="trow big"><span>Total</span><span>${money(sub+envio)}</span></div></div><button class="wabtn" onclick="toWA()">💬 Enviar pedido por WhatsApp</button><div class="msgbox" id="msgbox"></div>`;
 }
 function toWA(){
  const items=Object.values(cart);const sub=subtotal();const falta=Math.max(0,FREE-sub);const envio=falta>0?ENVIO:0;
- let msg="¡Hola MOTO GO! 🛵 Quiero este pedido:\n\n";
- const byBiz={};items.forEach(c=>{(byBiz[c.biz]=byBiz[c.biz]||[]).push(c)});
+ let msg="¡Hola MOTO GO! 🛵 Quiero este pedido:\n\n";const byBiz={};
+ items.forEach(c=>{(byBiz[c.biz]=byBiz[c.biz]||[]).push(c)});
  Object.entries(byBiz).forEach(([bz,arr])=>{msg+="📍 "+bz+"\n";arr.forEach(c=>msg+=`• ${c.q}x ${c.name}${c.price?' — '+money(c.price*c.q):''}\n`);msg+="\n"});
  msg+=`Subtotal: ${money(sub)}\nEnvío: ${envio?money(envio):'Gratis'}\nTotal: ${money(sub+envio)}\n\n📍 Mi ubicación: (la comparto)`;
- const box=document.getElementById("msgbox");box.style.display="block";box.textContent="Se abriría WhatsApp con este mensaje ya escrito:\n\n"+msg;
- // real link (demo): window.open("https://wa.me/5219843094535?text="+encodeURIComponent(msg))
+ const box=$("msgbox");box.style.display="block";box.textContent="Se abriría WhatsApp con este mensaje ya escrito:\n\n"+msg;
+ // real: window.open("https://wa.me/5219843094535?text="+encodeURIComponent(msg))
 }
-function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById("v-"+v).classList.add("active");window.scrollTo(0,0)}
-function go(v){showView(v);document.getElementById("t-home").classList.toggle("on",v=="home");document.getElementById("t-admin").classList.toggle("on",v=="admin")}
-renderCats();renderBiz();updateBadge();
+function waGeneric(){window.open("https://wa.me/5219843094535?text="+encodeURIComponent("¡Hola MOTO GO! 🛵 Quiero hacer un pedido."),"_blank")}
+function openAdmin(){$("ov-admin").classList.add("on")}
+renderCats();renderBiz();updateFab();
 </script>
 </body>
 </html>
