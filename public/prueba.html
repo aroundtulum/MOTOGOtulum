@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotoGo — Arma tu pedido (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0A211A;--green2:#08190f;--card:#0C271E;--olive:#9DB088;--cream:#F2ECDE;--cream2:#F4EFE4;--line:rgba(157,176,136,.18);--gold:#F5B301}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:#05120c;color:var(--cream2);display:flex;justify-content:center}
+.fb{font-family:'Bricolage Grotesque',sans-serif}
+.phone{width:100%;max-width:430px;min-height:100vh;background:var(--green);position:relative;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.view{display:none;padding-bottom:120px}
+.view.active{display:block}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:var(--green2);display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque';font-weight:800;font-size:19px;color:var(--cream)}
+.palm{width:26px;height:26px;border:2.5px solid var(--olive);border-bottom:none;border-radius:16px 16px 0 0;position:relative}
+.palm:after{content:"";position:absolute;left:50%;top:7px;transform:translateX(-50%);width:4px;height:10px;background:var(--olive);border-radius:3px}
+.loc{margin-left:auto;font-size:12.5px;color:var(--olive);display:flex;align-items:center;gap:5px}
+.cartbtn{position:relative;background:var(--olive);color:var(--green);border:none;width:40px;height:40px;border-radius:12px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--gold);color:#3a2a00;font-size:11px;font-weight:700;min-width:19px;height:19px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.badge.hide{display:none}
+/* home */
+.hero{padding:22px 18px 6px}
+.hero h1{font-weight:800;font-size:33px;line-height:1.02;letter-spacing:-.03em;color:#fff}
+.search{margin:16px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--olive);font-size:15px}
+.cats{display:flex;gap:9px;overflow-x:auto;padding:14px 18px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--card);border:1px solid var(--line);color:var(--cream2);padding:10px 16px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;display:flex;gap:7px;align-items:center}
+.chip.on{background:var(--olive);color:var(--green);border-color:var(--olive)}
+.sec{padding:8px 18px 4px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);font-weight:700}
+.biz{margin:10px 18px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;transition:.15s}
+.biz:active{transform:scale(.99)}
+.bizimg{height:132px;display:flex;align-items:center;justify-content:center;font-size:60px}
+.bizbody{padding:14px 16px}
+.bizbody h3{font-family:'Bricolage Grotesque';font-weight:700;font-size:20px;color:#fff}
+.bizbody p{font-size:13.5px;color:var(--olive);margin-top:3px}
+.bizmeta{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px}
+.star{color:var(--gold);font-weight:700}
+.dot{color:rgba(255,255,255,.3)}
+.openpill{margin-left:auto;background:rgba(157,176,136,.15);color:var(--olive);padding:4px 10px;border-radius:100px;font-size:12px;font-weight:600}
+/* business detail */
+.bhead{height:170px;display:flex;align-items:flex-end;padding:16px;font-size:74px;position:relative}
+.back{position:absolute;top:14px;left:14px;background:rgba(5,18,12,.6);backdrop-filter:blur(6px);border:none;color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+.binfo{padding:16px 18px 6px;border-bottom:1px solid var(--line)}
+.binfo h2{font-family:'Bricolage Grotesque';font-weight:800;font-size:27px;color:#fff;letter-spacing:-.02em}
+.binfo .meta{display:flex;gap:9px;align-items:center;margin-top:8px;font-size:13.5px;color:var(--olive)}
+.menucat{padding:18px 18px 4px;font-family:'Bricolage Grotesque';font-weight:700;font-size:17px;color:var(--cream)}
+.item{display:flex;gap:13px;padding:14px 18px;border-bottom:1px solid rgba(157,176,136,.1);align-items:center}
+.ithumb{width:62px;height:62px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font-size:30px;background:#0f3024}
+.iinfo{flex:1;min-width:0}
+.iinfo h4{font-size:15.5px;font-weight:600;color:#fff}
+.iinfo p{font-size:12.5px;color:var(--olive);margin-top:2px;line-height:1.35}
+.iprice{font-weight:700;color:var(--cream2);margin-top:5px;font-size:14.5px}
+.add{flex:none;background:var(--olive);color:var(--green);border:none;width:34px;height:34px;border-radius:10px;font-size:20px;font-weight:700;cursor:pointer}
+.qty{flex:none;display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 9px}
+.qty button{background:none;border:none;color:var(--olive);font-size:18px;font-weight:700;cursor:pointer;width:18px}
+.qty span{font-weight:700;min-width:14px;text-align:center}
+/* cart */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none}
+.overlay.on{display:block}
+.cart{position:absolute;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;background:var(--green2);border-radius:22px 22px 0 0;z-index:50;transform:translateY(100%);transition:.25s;max-height:88vh;overflow-y:auto;display:flex;flex-direction:column}
+.cart.on{transform:translateY(0)}
+.carth{padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--green2)}
+.carth h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;color:#fff}
+.x{background:none;border:none;color:var(--olive);font-size:24px;cursor:pointer}
+.cline{display:flex;gap:11px;padding:11px 18px;align-items:center}
+.cline .e{font-size:24px}
+.cline .n{flex:1;font-size:14.5px}
+.cline .n small{color:var(--olive);display:block;font-size:12px}
+.cempty{padding:50px 20px;text-align:center;color:var(--olive)}
+.freebar{margin:8px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13px;color:var(--cream2)}
+.track{height:7px;background:rgba(157,176,136,.2);border-radius:5px;margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--olive);border-radius:5px;transition:.3s}
+.totals{padding:12px 18px;border-top:1px solid var(--line);margin-top:6px}
+.trow{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:var(--cream2)}
+.trow.big{font-size:19px;font-weight:700;color:#fff;font-family:'Bricolage Grotesque';padding-top:8px}
+.wabtn{margin:14px 18px 22px;background:#25D366;color:#063d1b;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;font-family:'Bricolage Grotesque'}
+.msgbox{margin:0 18px 18px;background:#0a2016;border:1px dashed var(--line);border-radius:12px;padding:13px;font-size:12.5px;color:var(--olive);white-space:pre-wrap;line-height:1.5;display:none}
+/* admin */
+.adminwrap{padding:18px}
+.admintag{display:inline-block;background:var(--gold);color:#3a2a00;font-weight:700;font-size:12px;padding:4px 10px;border-radius:100px;letter-spacing:.05em}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.panel h3{font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;color:#fff;margin-bottom:4px}
+.panel .sub{font-size:13px;color:var(--olive);margin-bottom:12px}
+.bizrow{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid rgba(157,176,136,.12)}
+.bizrow .e{font-size:24px}
+.bizrow .nm{flex:1;font-size:15px;font-weight:600}
+.bizrow .nm small{display:block;color:var(--olive);font-size:12px;font-weight:400}
+.sw{width:42px;height:24px;border-radius:14px;background:var(--olive);position:relative;flex:none}
+.sw.off{background:rgba(255,255,255,.15)}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on:after{left:21px}
+.fld{margin-top:11px}
+.fld label{font-size:12.5px;color:var(--olive);display:block;margin-bottom:5px}
+.fld input,.fld textarea{width:100%;background:var(--green2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:#fff;font-size:14px;font-family:inherit}
+.photo{height:90px;border:1.5px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--olive);font-size:13px;gap:8px;cursor:pointer}
+.row2{display:flex;gap:10px}
+.row2>*{flex:1}
+.savebtn{width:100%;margin-top:14px;background:var(--olive);color:var(--green);border:none;border-radius:12px;padding:14px;font-weight:700;font-size:15px;cursor:pointer;font-family:'Bricolage Grotesque'}
+.prev{background:var(--green2);border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:12px;display:flex;gap:11px;align-items:center}
+.prev .e{font-size:28px}
+/* bottom tab */
+.tabbar{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;background:var(--green2);border-top:1px solid var(--line);display:flex;z-index:35}
+.tab{flex:1;text-align:center;padding:12px 0 16px;font-size:11.5px;color:var(--olive);cursor:pointer;font-weight:600}
+.tab.on{color:var(--cream)}
+.tab .ic{font-size:20px;display:block;margin-bottom:3px}
+.note{background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.3);color:#f3d58a;font-size:12.5px;padding:8px 14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="note">🔎 Preview interactivo · toca negocios, agrega al carrito, revisa el panel admin</div>
+  <!-- TOP -->
+  <div class="top">
+    <div class="logo"><span class="palm"></span>MOTO GO</div>
+    <div class="loc">📍 La Veleta</div>
+    <button class="cartbtn" onclick="openCart()">🛍️<span class="badge hide" id="badge">0</span></button>
+  </div>
+
+  <!-- HOME -->
+  <div class="view active" id="v-home">
+    <div class="hero">
+      <h1>¿Qué te llevamos<br>hoy?</h1>
+      <div class="search">🔎 Busca comida, súper, farmacia…</div>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="sec">Negocios en Tulum</div>
+    <div id="bizlist"></div>
+  </div>
+
+  <!-- BUSINESS -->
+  <div class="view" id="v-biz"></div>
+
+  <!-- ADMIN -->
+  <div class="view" id="v-admin">
+    <div class="adminwrap">
+      <span class="admintag">PANEL ADMIN · así suben los datos</span>
+      <div class="panel">
+        <h3>Mis negocios</h3>
+        <div class="sub">Prende/apaga quién recibe pedidos.</div>
+        <div class="bizrow"><span class="e">🍔</span><div class="nm">La Veleta Burgers<small>Recibiendo pedidos</small></div><div class="sw on"></div></div>
+        <div class="bizrow"><span class="e">🛒</span><div class="nm">Súper La Esquina<small>Recibiendo pedidos</small></div><div class="sw on"></div></div>
+        <div class="bizrow"><span class="e">💊</span><div class="nm">Farmacia del Sol<small>Cerrado</small></div><div class="sw off"></div></div>
+        <div class="bizrow" style="color:var(--olive)"><span class="e">＋</span><div class="nm">Agregar negocio</div></div>
+      </div>
+
+      <div class="panel">
+        <h3>Agregar platillo</h3>
+        <div class="sub">La Veleta Burgers · Menú</div>
+        <div class="photo">📷 Subir foto del platillo</div>
+        <div class="fld"><label>Nombre</label><input value="Doble smash con queso"></div>
+        <div class="fld"><label>Descripción</label><input value="Dos carnes, cheddar fundido y pepinillos"></div>
+        <div class="row2">
+          <div class="fld"><label>Precio</label><input value="$175"></div>
+          <div class="fld"><label>Categoría</label><input value="Platillos"></div>
+        </div>
+        <div class="prev"><span class="e">🍔</span><div style="flex:1"><div style="font-weight:600">Doble smash con queso</div><div style="font-size:12px;color:var(--olive)">Dos carnes, cheddar fundido…</div></div><b>$175</b></div>
+        <button class="savebtn">Guardar platillo</button>
+      </div>
+
+      <div class="panel">
+        <h3>Ventas de hoy</h3>
+        <div class="sub">Vista de ejemplo</div>
+        <div style="display:flex;gap:18px;align-items:baseline"><div class="fb" style="font-size:34px;font-weight:800;color:#fff">$8,240</div><div style="color:var(--olive)">· 27 pedidos</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART -->
+  <div class="overlay" id="overlay" onclick="closeCart(event)">
+    <div class="cart" id="cart" onclick="event.stopPropagation()">
+      <div class="carth"><h3>Tu pedido</h3><button class="x" onclick="closeCart()">✕</button></div>
+      <div id="citems"></div>
+      <div id="csummary"></div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabbar">
+    <div class="tab on" id="t-home" onclick="go('home')"><span class="ic">🏠</span>Inicio</div>
+    <div class="tab" onclick="openCart()"><span class="ic">🛍️</span>Pedido</div>
+    <div class="tab" id="t-admin" onclick="go('admin')"><span class="ic">⚙️</span>Admin</div>
+  </div>
+</div>
+
+<script>
+const CATS=[["all","Todo","✨"],["comida","Comida","🍔"],["super","Súper","🛒"],["farmacia","Farmacia","💊"],["mandado","Mandados","🛵"]];
+const BIZ=[
+ {id:"burger",cat:"comida",emoji:"🍔",bg:"#C8511E",name:"La Veleta Burgers",desc:"Smash a la plancha, queso hasta el borde",rating:4.8,open:"Abre 13:00",
+  menu:[["Platillos",[["🍔","Doble smash con queso","Dos carnes, cheddar y pepinillos",175],["🥓","Tocino y cheddar","Tocino crujiente y lechuga",195],["🍗","Alitas glaseadas","10 pzas con ranch",155]]],["Extras",[["🍟","Papas de la casa","Con cáscara y sal de mar",70],["🧅","Aros de cebolla","Gruesos y dorados",85]]],["Bebidas",[["🥤","Malteada de galleta","Chocolate y crema",95]]]]},
+ {id:"super",cat:"super",emoji:"🛒",bg:"#2E7D52",name:"Súper La Esquina",desc:"Despensa, frutas y lo del diario",rating:4.7,open:"Abierto",
+  menu:[["Frutas y verduras",[["🍋","Limón (kg)","Fresco del día",28],["🥑","Aguacate (pza)","Maduro",22],["🍅","Jitomate (kg)","Saladet",26]]],["Básicos",[["🥚","Huevo (docena)","Blanco",48],["🥛","Leche 1L","Entera",29],["🍞","Pan de caja","Grande",42]]]]},
+ {id:"farma",cat:"farmacia",emoji:"💊",bg:"#1F6FB2",name:"Farmacia del Sol",desc:"Medicamentos y cuidado personal",rating:4.9,open:"Abierto",
+  menu:[["Más pedidos",[["💊","Paracetamol","Caja 10 tabs",45],["🩹","Curitas","Surtido",35],["🧴","Alcohol gel 250ml","Antibacterial",55]]]]},
+ {id:"mand",cat:"mandado",emoji:"🛵",bg:"#6B5BA5",name:"Pide lo que sea",desc:"¿No está en la lista? Nosotros lo conseguimos",rating:5.0,open:"24/7",
+  menu:[["Mandado libre",[["📦","Mandado personalizado","Dinos qué necesitas por WhatsApp",0]]]]},
+];
+const FREE=250, ENVIO=35;
+let cart={}; let curCat="all";
+
+function money(n){return "$"+n.toLocaleString("es-MX")}
+function renderCats(){document.getElementById("cats").innerHTML=CATS.map(c=>`<div class="chip ${c[0]==curCat?'on':''}" onclick="setCat('${c[0]}')">${c[2]} ${c[1]}</div>`).join("")}
+function setCat(c){curCat=c;renderCats();renderBiz()}
+function renderBiz(){
+ const list=BIZ.filter(b=>curCat=="all"||b.cat==curCat);
+ document.getElementById("bizlist").innerHTML=list.map(b=>`
+  <div class="biz" onclick="openBiz('${b.id}')">
+    <div class="bizimg" style="background:linear-gradient(135deg,${b.bg},${b.bg}cc)">${b.emoji}</div>
+    <div class="bizbody"><h3>${b.name}</h3><p>${b.desc}</p>
+      <div class="bizmeta"><span class="star">★ ${b.rating}</span><span class="dot">·</span><span style="color:var(--olive)">Google</span><span class="openpill">${b.open}</span></div>
+    </div>
+  </div>`).join("")
+}
+function openBiz(id){
+ const b=BIZ.find(x=>x.id==id);
+ let h=`<div class="bhead" style="background:linear-gradient(135deg,${b.bg},${b.bg}99)"><button class="back" onclick="go('home')">←</button>${b.emoji}</div>
+  <div class="binfo"><h2>${b.name}</h2><div class="meta"><span class="star">★ ${b.rating}</span><span>·</span><span>${b.desc}</span></div></div>`;
+ b.menu.forEach(([cat,items])=>{
+   h+=`<div class="menucat">${cat}</div>`;
+   items.forEach(it=>{const key=b.id+"|"+it[1];h+=itemRow(b,it,key)});
+ });
+ document.getElementById("v-biz").innerHTML=h;
+ showView("biz");
+}
+function itemRow(b,it,key){
+ const q=cart[key]?cart[key].q:0;
+ const ctrl=q>0?`<div class="qty"><button onclick="chg('${key}',-1)">−</button><span id="q-${cssid(key)}">${q}</span><button onclick="chg('${key}',1)">+</button></div>`:`<button class="add" onclick="chg('${key}',1)">+</button>`;
+ return `<div class="item"><div class="ithumb">${it[0]}</div><div class="iinfo"><h4>${it[1]}</h4><p>${it[2]}</p><div class="iprice">${it[3]?money(it[3]):'Cotizar'}</div></div><div id="c-${cssid(key)}">${ctrl}</div></div>`;
+}
+function cssid(k){return k.replace(/[^a-z0-9]/gi,'_')}
+function chg(key,d){
+ const [bid,name]=key.split("|");const b=BIZ.find(x=>x.id==bid);
+ const it=b.menu.flatMap(m=>m[1]).find(i=>i[1]==name);
+ if(!cart[key])cart[key]={emoji:it[0],name:name,price:it[3],biz:b.name,q:0};
+ cart[key].q+=d; if(cart[key].q<=0)delete cart[key];
+ // update row control
+ const holder=document.getElementById("c-"+cssid(key));
+ if(holder)holder.innerHTML=(cart[key]?`<div class="qty"><button onclick="chg('${key}',-1)">−</button><span>${cart[key].q}</span><button onclick="chg('${key}',1)">+</button></div>`:`<button class="add" onclick="chg('${key}',1)">+</button>`);
+ updateBadge();
+}
+function count(){return Object.values(cart).reduce((a,c)=>a+c.q,0)}
+function subtotal(){return Object.values(cart).reduce((a,c)=>a+c.price*c.q,0)}
+function updateBadge(){const n=count();const b=document.getElementById("badge");b.textContent=n;b.classList.toggle("hide",n==0)}
+function openCart(){renderCart();document.getElementById("overlay").classList.add("on");setTimeout(()=>document.getElementById("cart").classList.add("on"),10)}
+function closeCart(e){if(e&&e.target.id!="overlay"&&e.type=="click"&&e.target.closest(".cart"))return;document.getElementById("cart").classList.remove("on");setTimeout(()=>document.getElementById("overlay").classList.remove("on"),200)}
+function renderCart(){
+ const items=Object.entries(cart);
+ const ci=document.getElementById("citems");const cs=document.getElementById("csummary");
+ if(!items.length){ci.innerHTML=`<div class="cempty">Tu pedido está vacío.<br>Agrega algo rico 🍔</div>`;cs.innerHTML="";return}
+ ci.innerHTML=items.map(([k,c])=>`<div class="cline"><span class="e">${c.emoji}</span><div class="n">${c.name}<small>${c.biz}${c.price?' · '+money(c.price):''}</small></div><div class="qty"><button onclick="chg('${k}',-1);renderCart()">−</button><span>${c.q}</span><button onclick="chg('${k}',1);renderCart()">+</button></div></div>`).join("");
+ const sub=subtotal();const falta=Math.max(0,FREE-sub);const envio=falta>0?ENVIO:0;
+ const bar=falta>0?`<div class="freebar">Te faltan <b>${money(falta)}</b> para <b>envío gratis</b><div class="track"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>`:`<div class="freebar" style="color:var(--olive)">🎉 ¡Tienes envío gratis!</div>`;
+ cs.innerHTML=bar+`<div class="totals">
+   <div class="trow"><span>Productos</span><span>${money(sub)}</span></div>
+   <div class="trow"><span>Envío</span><span>${envio?money(envio):'Gratis'}</span></div>
+   <div class="trow big"><span>Total</span><span>${money(sub+envio)}</span></div></div>
+   <button class="wabtn" onclick="toWA()">💬 Enviar pedido por WhatsApp</button>
+   <div class="msgbox" id="msgbox"></div>`;
+}
+function toWA(){
+ const items=Object.values(cart);const sub=subtotal();const falta=Math.max(0,FREE-sub);const envio=falta>0?ENVIO:0;
+ let msg="¡Hola MOTO GO! 🛵 Quiero este pedido:\n\n";
+ const byBiz={};items.forEach(c=>{(byBiz[c.biz]=byBiz[c.biz]||[]).push(c)});
+ Object.entries(byBiz).forEach(([bz,arr])=>{msg+="📍 "+bz+"\n";arr.forEach(c=>msg+=`• ${c.q}x ${c.name}${c.price?' — '+money(c.price*c.q):''}\n`);msg+="\n"});
+ msg+=`Subtotal: ${money(sub)}\nEnvío: ${envio?money(envio):'Gratis'}\nTotal: ${money(sub+envio)}\n\n📍 Mi ubicación: (la comparto)`;
+ const box=document.getElementById("msgbox");box.style.display="block";box.textContent="Se abriría WhatsApp con este mensaje ya escrito:\n\n"+msg;
+ // real link (demo): window.open("https://wa.me/5219843094535?text="+encodeURIComponent(msg))
+}
+function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById("v-"+v).classList.add("active");window.scrollTo(0,0)}
+function go(v){showView(v);document.getElementById("t-home").classList.toggle("on",v=="home");document.getElementById("t-admin").classList.toggle("on",v=="admin")}
+renderCats();renderBiz();updateBadge();
+</script>
+</body>
+</html>
